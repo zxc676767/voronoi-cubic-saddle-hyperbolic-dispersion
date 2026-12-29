@@ -322,7 +322,7 @@ theorem paper9_thm1_6_concrete_rational_envelope_gradient_witness :
          ⟨by norm_num, by norm_num⟩,
          ⟨by norm_num, by norm_num⟩⟩
 
-/-- Theorem 1.6(5): `69D` Row 3 global van der Corput `B`-process sweet-spot window `Y ≪ Λ_anc ≪ Y^2`
+/-- Theorem 1.6(5): Row 3 frontier global van der Corput `B`-process sweet-spot window `Y ≪ Λ_anc ≪ Y^2`
 (`+0.082800` lower margin and `+0.206500` upper margin globally; `+0.111000` and `+0.289000` at
 the symmetric benchmark `(sig, eta3) = (0.5110, 0.6000)`). -/
 theorem paper9_thm1_6_row3_vdc_b_process_sweet_spot_window
@@ -363,7 +363,7 @@ theorem paper9_thm1_6_reciprocal_stationary_inversion_and_dual_length_contractio
   exact eq_comm
 
 /-- Theorem 1.6(8): Dual-frontier van der Corput `B`-process smooth-anchor contraction saving
-exponents: `(sig / 2) - (1 - eta3) ≤ -10325 / 100000 = -0.103250 < 0` on `69D` Row 3 (`-0.144500`
+exponents: `(sig / 2) - (1 - eta3) ≤ -10325 / 100000 = -0.103250 < 0` on Row 3 frontier (`-0.144500`
 at `(0.5110, 0.6000)`) and `≤ -140801 / 1000000 = -0.140801 < 0` on `shared-r`. -/
 theorem paper9_thm1_6_dual_frontier_b_process_smooth_anchor_saving_exponents
     (sig eta3 sigp xr h_exp : ℝ)

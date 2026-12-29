@@ -435,7 +435,7 @@ theorem paper9_thm1_1_skew_bessel_involution_realness_and_odd_character_vanishin
 
 /-- Theorem 1.1(8): Triangle character-diagonal monodromy vertex cancellation, square-root-free
 `L^∞`--`L^2`--`L^2` triple skew-Bessel contraction `(∑_{i < N} J1_i * J2_i * J3_i)^2 ≤ M_inf^2 * P2^2`
-with Weil monodromy-diagonal decay `4 * p < (p - 1)^2` (`p ≥ 7`), and `69D` Row 3 all-`m`-gon
+with Weil monodromy-diagonal decay `4 * p < (p - 1)^2` (`p ≥ 7`), and Row 3 frontier all-`m`-gon
 skew-toric over-completeness linear growth `m * (2 * sig - 1) + (1 - eta3) ≥ 42055 / 100000 > 0`. -/
 theorem paper9_thm1_1_monodromy_diagonal_contraction_and_overcompleteness
     {R : Type*} [CommRing R] (c1 c2 c3 cb1 cb2 cb3 : R)
@@ -579,7 +579,7 @@ theorem paper9_thm1_2_unit_parseval_anchor_contraction_and_dyadic_lifting
 
 /-- Theorem 1.2(3): Brahmagupta--Fibonacci complex unit-character weight norm invariance
 `chi_re^2 + chi_im^2 = 1 → |g * chi|^2 = |g|^2` over any commutative ring `R`, together with
-`3`-uniform anchor hyperedge over-counting savings `1 - eta3 ≥ 35875 / 100000 > 0` (`69D` Row 3)
+`3`-uniform anchor hyperedge over-counting savings `1 - eta3 ≥ 35875 / 100000 > 0` (Row 3 frontier)
 and `1 - sigp - xr ≥ 309708 / 1000000 > 0` (`shared-r`). -/
 theorem paper9_thm1_2_complex_unit_character_weight_norm_invariance
     {R : Type*} [CommRing R] (g_re g_im chi_re chi_im : R)
@@ -673,7 +673,7 @@ theorem paper9_thm1_2_all_m_cycle_frobenius_trace_loomis_whitney_contraction
   have hmul := mul_le_mul_of_nonneg_right (hchain k) hA_nn
   exact le_trans hcs hmul
 
-/-- Theorem 1.2(6): `69D` Row 3 global `9`-gon and `13`-gon all-principal channel clearances
+/-- Theorem 1.2(6): Row 3 frontier global `9`-gon and `13`-gon all-principal channel clearances
 (`≤ -0.078750` and `≤ -0.113750 < 0`) and flat-Archimedean pure-twist spectrum clearances
 (`≤ -0.258125` and `≤ -0.293125 < 0`) via Loomis--Whitney cycle contraction. -/
 theorem paper9_thm1_2_row3_higher_odd_polygon_principal_and_pure_twist_clearances
@@ -704,9 +704,9 @@ theorem paper9_thm1_2_shared_r_active_twist_polygon_step_triangle_optimality
   exact ⟨by ring, by linarith, ⟨by norm_num, by norm_num⟩⟩
 
 /-- Theorem 1.2(8): Dual-frontier single-vertex 1D reciprocity period excess (`≥ +0.039500 > 0` on
-`69D` Row 3 and `≥ +0.564380 > 0` on `shared-r`), bilinear cofactor sub-modulus deficit
+Row 3 frontier and `≥ +0.564380 > 0` on `shared-r`), bilinear cofactor sub-modulus deficit
 `2 * sig - 1 - u ≤ -0.062000 < 0`, and Archimedean unit-step derivative comparison
-(`2 * xr - h_exp ≤ -0.112470 < 0` on `shared-r` vs `≡ 0` on `69D` Row 3). -/
+(`2 * xr - h_exp ≤ -0.112470 < 0` on `shared-r` vs `≡ 0` on Row 3 frontier). -/
 theorem paper9_thm1_2_dual_frontier_single_vertex_excess_and_step_derivative
     (sig eta3 u sigp xr h_exp : ℝ)
     (hsig_hi : sig ≤ 5110 / 10000) (heta_lo : 5725 / 10000 ≤ eta3)

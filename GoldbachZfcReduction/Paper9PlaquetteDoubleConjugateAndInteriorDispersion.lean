@@ -106,7 +106,7 @@ theorem paper9_thm1_7_abel_geometric_oscillatory_telescoping_identity
       rw [Finset.sum_range_succ, mul_add, ih, pow_succ]
       ring
 
-/-- Theorem 1.7(6): `69D` Row 3 sub-fifth (`22 / 111 < 1 / 5` at `(0.5110, 0.6000)`) and global
+/-- Theorem 1.7(6): Row 3 frontier sub-fifth (`22 / 111 < 1 / 5` at `(0.5110, 0.6000)`) and global
 sub-half (`55 / 207 < 27 / 100 < 1 / 2`) van der Corput `B`-process dual-frequency saving thresholds. -/
 theorem paper9_thm1_7_row3_subfifth_and_subhalf_b_process_thresholds
     (sig eta3 theta_B : ℝ)
@@ -138,7 +138,7 @@ theorem paper9_thm1_7_shared_r_minimal_cutoff_subhalf_b_process_threshold
 
 /-- Theorem 1.7(8): Dual-frontier single-point unit-umbilic twist triple `(1, 1, 1)` clearances
 (`≤ -0.777902 < 0` on `shared-r`; `≤ -0.118500 < 0` flat and `≤ -9715 / 60000 < 0` cubic-umbilic
-on `69D` Row 3). -/
+on Row 3 frontier). -/
 theorem paper9_thm1_7_dual_frontier_unit_umbilic_triple_clearances
     (sigp xr h_exp sig eta3 : ℝ)
     (hsigp : sigp ≤ 570288 / 1000000) (hxr : 120002 / 1000000 ≤ xr) (hh : 352478 / 1000000 ≤ h_exp)
@@ -150,7 +150,7 @@ theorem paper9_thm1_7_dual_frontier_unit_umbilic_triple_clearances
 
 /-- Theorem 1.7(9): Dual-frontier 1D pinned-ray proportional twist locus `(c * a1, c * a2, c * a3)`
 clearances (`≤ -1143730 / 2000000 = -0.571865 < 0` on `shared-r` and `≤ -57 / 1000 = -0.057000 < 0`
-across `100%` of `69D` Row 3 even with zero modular square-root saving). -/
+across `100%` of Row 3 frontier even with zero modular square-root saving). -/
 theorem paper9_thm1_7_dual_frontier_pinned_ray_twist_locus_clearances
     (sigp xr h_exp sig eta3 : ℝ)
     (hsigp : sigp ≤ 570288 / 1000000) (hxr : 120002 / 1000000 ≤ xr) (hh : 352478 / 1000000 ≤ h_exp)
@@ -162,8 +162,8 @@ theorem paper9_thm1_7_dual_frontier_pinned_ray_twist_locus_clearances
 
 /-- Theorem 1.7(10): Dual-frontier 2D linear twist hyperplane `a1 * h1 + a2 * h2 + a3 * h3 = c`
 clearances (`≤ -438774 / 2000000 = -0.219387 < 0` on `shared-r`, `< -40 / 1000 = -0.040000 < 0`
-zero-modular across `69D` Row 3 Zone II, and `≤ -2625 / 100000 = -0.026250 < 0` 1-modular across
-`100%` of `69D` Row 3). -/
+zero-modular across Row 3 frontier Zone II, and `≤ -2625 / 100000 = -0.026250 < 0` 1-modular across
+`100%` of Row 3 frontier). -/
 theorem paper9_thm1_7_dual_frontier_2d_twist_hyperplane_clearances
     (sigp xr h_exp sig u eta3_z2 eta3_all : ℝ)
     (hsigp : sigp ≤ 570288 / 1000000) (hxr : 120002 / 1000000 ≤ xr) (hh : 352478 / 1000000 ≤ h_exp)
@@ -176,7 +176,7 @@ theorem paper9_thm1_7_dual_frontier_2d_twist_hyperplane_clearances
 
 /-- Theorem 1.7(11): Exact parameter-canceling 2D `(k, h_trans)`-plaquette full diagonal (`k1 = k2`
 and `h'* = h*`) annihilation across `100%` of both frontiers:
-`sig - eta3 ≤ -615 / 10000 = -0.061500 < 0` (`69D` Row 3) and
+`sig - eta3 ≤ -615 / 10000 = -0.061500 < 0` (Row 3 frontier) and
 `-(3 / 2) * xr ≤ -180003 / 1000000 = -0.180003 < 0` (`shared-r`). -/
 theorem paper9_thm1_7_dual_frontier_plaquette_diagonal_exact_annihilation
     (sig eta3 sigp xr h_exp : ℝ)
@@ -188,7 +188,7 @@ theorem paper9_thm1_7_dual_frontier_plaquette_diagonal_exact_annihilation
       -(3 / 2) * xr ≤ -180003 / 1000000) := by
   exact ⟨⟨by ring, by linarith⟩, ⟨by ring, by linarith⟩⟩
 
-/-- Theorem 1.7(12): Complete 1D semi-diagonal simultaneous annihilation across `100%` of `69D`
+/-- Theorem 1.7(12): Complete 1D semi-diagonal simultaneous annihilation across `100%` of Row 3 frontier
 Row 3: `h'* = h*` yields `(3 * sig - 1 - eta3) / 2 ≤ -79 / 4000 = -0.019750 < 0` and `k1 = k2`
 yields `(sig - eta3) / 2 ≤ -123 / 4000 = -0.030750 < 0`. -/
 theorem paper9_thm1_7_row3_both_plaquette_semidiagonals_annihilation

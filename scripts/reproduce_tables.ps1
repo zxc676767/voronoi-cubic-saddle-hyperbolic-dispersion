@@ -286,9 +286,9 @@ int main() {
         double sig, eta3_or_xr, h_exp;
     };
     const FrontierPt fpts[] = {
-        {"69D Row 3 Worst",   true,  0.511000, 0.572500, 0.0},
-        {"69D Row 3 (.20)^5", true,  0.511000, 0.600000, 0.0},
-        {"69D Row 3 Top-eta", true,  0.511000, 0.641250, 0.0},
+        {"Row 3 Worst",   true,  0.511000, 0.572500, 0.0},
+        {"Row 3 (.20)^5", true,  0.511000, 0.600000, 0.0},
+        {"Row 3 Top-eta", true,  0.511000, 0.641250, 0.0},
         {"shared-r Min-xr",   false, 0.570288, 0.120002, 0.352478},
         {"shared-r Low-sig",  false, 0.570182, 0.120002, 0.352478},
         {"shared-r Max-xr",   false, 0.570288, 0.120004, 0.352478}
