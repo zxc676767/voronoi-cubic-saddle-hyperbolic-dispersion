@@ -1,6 +1,5 @@
 # Adelic Skew-Toric Monodromy, Symmetric Cubic Saddle Multipliers, Envelope Gradients, and Two-Dimensional Interior Plaquette Dispersion on Closed Voronoi Kloosterman Polygons
 
-**Authors:** [Author Name]  
 **MSC 2020:** Primary 11L05, 11F72; Secondary 11N36, 41A60, 11T23  
 **Formal Verification:** 64 verified ZFC theorems (`16` per module across `4` modules) in `Lean 4 v4.15.0` + `Mathlib4 v4.15.0` (`autoImplicit = false`)
 
@@ -32,7 +31,7 @@ Around any closed $m$-gon ($q_m = q_0$, $q_j w_j = 1$ in $R$, $s_m = s_0$ in $A$
 
 $$\prod_{j=0}^{m-1} (q_{j+1} w_j) = 1, \qquad \sum_{j=0}^{m-1} (s_{j+1} - s_j) = 0.$$
 
-Over any field $F$, $z_1 - z_1^{-1} = z_2 - z_2^{-1} \iff (z_1 - z_2)(z_1 z_2 + 1) = 0 \iff (z_1 = z_2 \lor z_1 = -z_2^{-1})$, and $(z - z^{-1})^2 + 4 = (z + z^{-1})^2$. For $\mathcal{J}_p(a; \chi) := \sum_{x \in \mathbb{F}_p^\times} \chi(x) e(a(x - x^{-1})/p)$, pairing $x \leftrightarrow x^{-1}$ forces $\mathcal{J}_p(a; \chi) \in \mathbb{R}$, while $\iota(x) = -x^{-1}$ yields $\mathcal{J}_p(a; \bar{\chi}) = \chi(-1)\mathcal{J}_p(a; \chi)$, forcing $\mathcal{J}_p(a; \chi) + \mathcal{J}_p(a; \bar{\chi}) = 0$ and $\sum_{\chi(-1)=-1} \prod_{j=1}^{2r+1} \mathcal{J}_p(a_j; \chi) = 0$. Cyclic Frobenius contraction gives for every $m \ge 2$:
+Over any field $F$, $z_1 - z_1^{-1} = z_2 - z_2^{-1} \iff (z_1 - z_2)(z_1 z_2 + 1) = 0 \iff (z_1 = z_2 \lor z_1 = -z_2^{-1})$, $(z - z^{-1})^2 + 4 = (z + z^{-1})^2$, and for every prime $p \equiv 3 \pmod 4$, Fermat's Little Theorem in $\mathbb{F}_p$ proves $p \nmid (t^2 + 1)$ and $p \nmid (u^2 + 4)$. Throughout the quantitative benchmarks, $69\mathrm{D}$ Row 3 denotes $\mathcal{F}_{\mathrm{Row3}} = \{(\sigma, u, \eta_3) : \sigma \in [0.5103, 0.5110],\ u \in [0.0840, 0.0845],\ \eta_3 \in [0.5725, 0.64125]\}$ (with five-equal-share benchmark $(.20)^5$ at $\eta_3 = 0.6000$) and `shared-r` denotes $\mathcal{F}_{\mathrm{shr}} = \{(\sigma', x_r, h_{\mathrm{exp}}) : \sigma' \in [0.570182, 0.570288],\ x_r \in [0.120002, 0.120004],\ h_{\mathrm{exp}} \in [0.352478, 0.364314]\}$. For $\mathcal{J}_p(a; \chi) := \sum_{x \in \mathbb{F}_p^\times} \chi(x) e(a(x - x^{-1})/p)$, pairing $x \leftrightarrow x^{-1}$ forces $\mathcal{J}_p(a; \chi) \in \mathbb{R}$, while $\iota(x) = -x^{-1}$ yields $\mathcal{J}_p(a; \bar{\chi}) = \chi(-1)\mathcal{J}_p(a; \chi)$, forcing $\mathcal{J}_p(a; \chi) + \mathcal{J}_p(a; \bar{\chi}) = 0$ and $\sum_{\chi(-1)=-1} \prod_{j=1}^{2r+1} \mathcal{J}_p(a_j; \chi) = 0$. Cyclic Frobenius contraction gives for every $m \ge 2$:
 
 $$\big(\operatorname{Tr}(A_0 A_1 \cdots A_{m-1})\big)^2 \le \prod_{j=0}^{m-1} \|A_j\|_F^2.$$
 

@@ -3,6 +3,8 @@ import Mathlib.Algebra.BigOperators.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Real.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -293,55 +295,90 @@ theorem paper9_thm1_1_modular_quadratic_fiber_partner_lock_and_ramification
         _ = u * (p * q) + t * (k * p) := by rw [hq, show 1 - t * u = k * p by linarith]
         _ = p * (u * q + k * t) := by ring
 
-/-- Theorem 1.1(6): Universal dyadic mod-`4` non-ramification `¬ (4 ∣ (t^2 + 1))`, odd-prime
-`p ≡ 3 (mod 4)` (`p ∈ {3, 7, 11}`) zero-ramification for both `t^2 + 1` and the skew-toric fiber
-discriminant `u^2 + 4`, and real discriminant positivity `u_r^2 + 4 ≥ 4 > 0`. -/
+/-- Theorem 1.1(6): Universal dyadic mod-`4` non-ramification `¬ (4 ∣ (t^2 + 1))`, universal
+all-prime `p ≡ 3 (mod 4)` zero-ramification `∀ p, Nat.Prime p → p % 4 = 3 → ¬ ((p : ℤ) ∣ (t^2 + 1)) ∧ ¬ ((p : ℤ) ∣ (u^2 + 4))`
+(proved via Fermat's Little Theorem in `ZMod p`, alongside concrete `{3, 7, 11}` specializations),
+and real discriminant positivity `u_r^2 + 4 ≥ 4 > 0`. -/
 theorem paper9_thm1_1_dyadic_mod4_and_three_mod_four_zero_ramification
     (t u : ℤ) (u_r : ℝ) :
     (¬ ((4 : ℤ) ∣ (t ^ 2 + 1))) ∧
+    (∀ p : ℕ, Nat.Prime p → p % 4 = 3 →
+      ¬ ((p : ℤ) ∣ (t ^ 2 + 1)) ∧ ¬ ((p : ℤ) ∣ (u ^ 2 + 4))) ∧
     (¬ ((3 : ℤ) ∣ (t ^ 2 + 1)) ∧ ¬ ((7 : ℤ) ∣ (t ^ 2 + 1)) ∧ ¬ ((11 : ℤ) ∣ (t ^ 2 + 1))) ∧
     (¬ ((3 : ℤ) ∣ (u ^ 2 + 4)) ∧ ¬ ((7 : ℤ) ∣ (u ^ 2 + 4)) ∧ ¬ ((11 : ℤ) ∣ (u ^ 2 + 4))) ∧
     (4 ≤ u_r ^ 2 + 4 ∧ u_r ^ 2 + 4 ≠ 0) := by
-  have hnot3_sq1 : ∀ x : ℤ, ¬ ((3 : ℤ) ∣ (x ^ 2 + 1)) := by
-    intro x ⟨c, hc⟩
-    let q := x / 3
-    let r := x % 3
-    have hdiv : x = 3 * q + r := (Int.ediv_add_emod x 3).symm
-    have hr_lo : 0 ≤ r := Int.emod_nonneg x (by norm_num)
-    have hr_hi : r < 3 := Int.emod_lt_of_pos x (by norm_num)
-    have hrd : r ^ 2 + 1 = 3 * (c - (3 * q ^ 2 + 2 * q * r)) := by
-      have hsq : x ^ 2 + 1 = 3 * (3 * q ^ 2 + 2 * q * r) + (r ^ 2 + 1) := by rw [hdiv]; ring
-      linarith
-    have hcases : r = 0 ∨ r = 1 ∨ r = 2 := by omega
-    rcases hcases with hr | hr | hr <;> (rw [hr] at hrd; omega)
-  have hnot7_sq1 : ∀ x : ℤ, ¬ ((7 : ℤ) ∣ (x ^ 2 + 1)) := by
-    intro x ⟨c, hc⟩
-    let q := x / 7
-    let r := x % 7
-    have hdiv : x = 7 * q + r := (Int.ediv_add_emod x 7).symm
-    have hr_lo : 0 ≤ r := Int.emod_nonneg x (by norm_num)
-    have hr_hi : r < 7 := Int.emod_lt_of_pos x (by norm_num)
-    have hrd : r ^ 2 + 1 = 7 * (c - (7 * q ^ 2 + 2 * q * r)) := by
-      have hsq : x ^ 2 + 1 = 7 * (7 * q ^ 2 + 2 * q * r) + (r ^ 2 + 1) := by rw [hdiv]; ring
-      linarith
-    have hcases : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 := by omega
-    rcases hcases with hr | hr | hr | hr | hr | hr | hr <;> (rw [hr] at hrd; omega)
-  have hnot11_sq1 : ∀ x : ℤ, ¬ ((11 : ℤ) ∣ (x ^ 2 + 1)) := by
-    intro x ⟨c, hc⟩
-    let q := x / 11
-    let r := x % 11
-    have hdiv : x = 11 * q + r := (Int.ediv_add_emod x 11).symm
-    have hr_lo : 0 ≤ r := Int.emod_nonneg x (by norm_num)
-    have hr_hi : r < 11 := Int.emod_lt_of_pos x (by norm_num)
-    have hrd : r ^ 2 + 1 = 11 * (c - (11 * q ^ 2 + 2 * q * r)) := by
-      have hsq : x ^ 2 + 1 = 11 * (11 * q ^ 2 + 2 * q * r) + (r ^ 2 + 1) := by rw [hdiv]; ring
-      linarith
-    have hcases :
-        r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨
-        r = 6 ∨ r = 7 ∨ r = 8 ∨ r = 9 ∨ r = 10 := by omega
-    rcases hcases with hr | hr | hr | hr | hr | hr | hr | hr | hr | hr | hr <;>
-      (rw [hr] at hrd; omega)
-  refine ⟨?_, ⟨hnot3_sq1 t, hnot7_sq1 t, hnot11_sq1 t⟩, ⟨?_, ?_, ?_⟩, ?_⟩
+  have huniv_sq1 : ∀ (p : ℕ), Nat.Prime p → p % 4 = 3 → ∀ x : ℤ, ¬ ((p : ℤ) ∣ (x ^ 2 + 1)) := by
+    intro p hp hp4 x hdvd
+    haveI : Fact (Nat.Prime p) := ⟨hp⟩
+    have hp_ge3 : 3 ≤ p := by omega
+    have h2_ne0 : (2 : ZMod p) ≠ 0 := by
+      intro h20
+      have hd2 : p ∣ 2 := (ZMod.natCast_zmod_eq_zero_iff_dvd 2 p).mp (by simpa using h20)
+      have hle2 : p ≤ 2 := Nat.le_of_dvd (by decide) hd2
+      omega
+    have hcast0 : (((x ^ 2 + 1 : ℤ) : ZMod p)) = 0 :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd (x ^ 2 + 1) p).mpr hdvd
+    have hsq_neg1 : (x : ZMod p) ^ 2 = -1 := by
+      have hsum : (x : ZMod p) ^ 2 + 1 = 0 := by push_cast at hcast0; exact hcast0
+      linear_combination hsum
+    have hx_ne0 : (x : ZMod p) ≠ 0 := by
+      intro hx0
+      rw [hx0] at hsq_neg1
+      norm_num at hsq_neg1
+    have hflt : (x : ZMod p) ^ (p - 1) = 1 := ZMod.pow_card_sub_one_eq_one hx_ne0
+    let k : ℕ := p / 4
+    have hp_sub1 : p - 1 = 2 * (2 * k + 1) := by omega
+    have hpow_neg1 : (x : ZMod p) ^ (p - 1) = -1 := by
+      rw [hp_sub1, pow_mul, hsq_neg1, pow_add, pow_mul]
+      norm_num
+    have h1_eq_neg1 : (1 : ZMod p) = -1 := hflt.symm.trans hpow_neg1
+    have h2_eq0 : (2 : ZMod p) = 0 := by linear_combination h1_eq_neg1
+    exact h2_ne0 h2_eq0
+  have huniv_both : ∀ (p : ℕ), Nat.Prime p → p % 4 = 3 →
+      ¬ ((p : ℤ) ∣ (t ^ 2 + 1)) ∧ ¬ ((p : ℤ) ∣ (u ^ 2 + 4)) := by
+    intro p hp hp4
+    refine ⟨huniv_sq1 p hp hp4 t, ?_⟩
+    intro hdvd4
+    haveI : Fact (Nat.Prime p) := ⟨hp⟩
+    have hp_ge3 : 3 ≤ p := by omega
+    have h2_ne0 : (2 : ZMod p) ≠ 0 := by
+      intro h20
+      have hd2 : p ∣ 2 := (ZMod.natCast_zmod_eq_zero_iff_dvd 2 p).mp (by simpa using h20)
+      have hle2 : p ≤ 2 := Nat.le_of_dvd (by decide) hd2
+      omega
+    have hcast0 : (((u ^ 2 + 4 : ℤ) : ZMod p)) = 0 :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd (u ^ 2 + 4) p).mpr hdvd4
+    have hu_sq : (u : ZMod p) ^ 2 = -(2 ^ 2) := by
+      have hsum : (u : ZMod p) ^ 2 + 4 = 0 := by push_cast at hcast0; exact hcast0
+      linear_combination hsum
+    let y : ZMod p := (u : ZMod p) * (2 : ZMod p)⁻¹
+    have hy_sq : y ^ 2 = -1 := by
+      dsimp [y]
+      calc ((u : ZMod p) * (2 : ZMod p)⁻¹) ^ 2
+          = (u : ZMod p) ^ 2 * ((2 : ZMod p)⁻¹) ^ 2 := by ring
+        _ = -(2 ^ 2) * ((2 : ZMod p)⁻¹) ^ 2 := by rw [hu_sq]
+        _ = -(((2 : ZMod p) * (2 : ZMod p)⁻¹) ^ 2) := by ring
+        _ = -(1 ^ 2) := by rw [mul_inv_cancel₀ h2_ne0]
+        _ = -1 := by ring
+    have hy_ne0 : y ≠ 0 := by
+      intro hy0
+      rw [hy0] at hy_sq
+      norm_num at hy_sq
+    have hflt : y ^ (p - 1) = 1 := ZMod.pow_card_sub_one_eq_one hy_ne0
+    let k : ℕ := p / 4
+    have hp_sub1 : p - 1 = 2 * (2 * k + 1) := by omega
+    have hpow_neg1 : y ^ (p - 1) = -1 := by
+      rw [hp_sub1, pow_mul, hy_sq, pow_add, pow_mul]
+      norm_num
+    have h1_eq_neg1 : (1 : ZMod p) = -1 := hflt.symm.trans hpow_neg1
+    have h2_eq0 : (2 : ZMod p) = 0 := by linear_combination h1_eq_neg1
+    exact h2_ne0 h2_eq0
+  have hp3 : Nat.Prime 3 := by decide
+  have hp7 : Nat.Prime 7 := by decide
+  have hp11 : Nat.Prime 11 := by decide
+  refine ⟨?_, huniv_both,
+    ⟨(huniv_both 3 hp3 rfl).1, (huniv_both 7 hp7 rfl).1, (huniv_both 11 hp11 rfl).1⟩,
+    ⟨(huniv_both 3 hp3 rfl).2, (huniv_both 7 hp7 rfl).2, (huniv_both 11 hp11 rfl).2⟩, ?_⟩
   · rintro ⟨c, hc⟩
     let q := t / 4
     let r := t % 4
@@ -353,24 +390,6 @@ theorem paper9_thm1_1_dyadic_mod4_and_three_mod_four_zero_ramification
       linarith
     have hcases : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 := by omega
     rcases hcases with hr | hr | hr | hr <;> (rw [hr] at hrd; omega)
-  · rintro ⟨c, hc⟩
-    apply hnot3_sq1 (2 * u)
-    refine ⟨4 * c - 5, ?_⟩
-    calc (2 * u) ^ 2 + 1 = 4 * (u ^ 2 + 4) - 15 := by ring
-      _ = 4 * (3 * c) - 15 := by rw [hc]
-      _ = 3 * (4 * c - 5) := by ring
-  · rintro ⟨c, hc⟩
-    apply hnot7_sq1 (4 * u)
-    refine ⟨16 * c - 9, ?_⟩
-    calc (4 * u) ^ 2 + 1 = 16 * (u ^ 2 + 4) - 63 := by ring
-      _ = 16 * (7 * c) - 63 := by rw [hc]
-      _ = 7 * (16 * c - 9) := by ring
-  · rintro ⟨c, hc⟩
-    apply hnot11_sq1 (6 * u)
-    refine ⟨36 * c - 13, ?_⟩
-    calc (6 * u) ^ 2 + 1 = 36 * (u ^ 2 + 4) - 143 := by ring
-      _ = 36 * (11 * c) - 143 := by rw [hc]
-      _ = 11 * (36 * c - 13) := by ring
   · have hsq : 0 ≤ u_r ^ 2 := sq_nonneg u_r
     exact ⟨by linarith, by linarith⟩
 

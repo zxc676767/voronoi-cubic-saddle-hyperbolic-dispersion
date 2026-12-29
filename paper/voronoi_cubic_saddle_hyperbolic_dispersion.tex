@@ -58,10 +58,6 @@
 
 \title[Voronoi Cubic Saddle Multipliers and Interior Plaquette Dispersion]{Adelic Skew-Toric Monodromy, Symmetric Cubic Saddle Multipliers, Envelope Gradients, and Two-Dimensional Interior Plaquette Dispersion on Closed Voronoi Kloosterman Polygons}
 
-\author{[Author Name]}
-\address{[Department of Mathematics / Institution, City, Country]}
-\email{[author@institution.edu]}
-
 \subjclass[2020]{Primary 11L05, 11F72; Secondary 11N36, 41A60, 11T23.}
 
 \keywords{Voronoi summation, Kloosterman polygons, skew-toric monodromy, hyperbolic saddle phase, cubic saddle multiplier, envelope theorem, van der Corput B-process, Kuzmin--Landau inequality, Lean 4 formalization.}
@@ -86,7 +82,7 @@ In multi-level bilinear dispersion and $\mathrm{GL}_2 \times \mathrm{GL}_2$ shif
 \item \emph{Two-dimensional stationary-phase caustics and residual dual-phase dispersion}: On the optimal closed Voronoi triangle ($m = 3$), does the two-dimensional Archimedean phase $\Phi_\triangle(\xi_1, \xi_2; h) = \sum_{j=1}^3 \frac{u_j - u_j^{-1}}{h_j}$ ($u_1 u_2 u_3 = 1$, $u_j = e^{\xi_j}$) suffer from $1\mathrm{D}$ Airy fold caustics or $2\mathrm{D}$ degenerate Hessians~\cite{Hormander1990}, or does its critical value $\Psi(h_1, h_2, h_3)$ generate a non-degenerate reciprocal anchor phase $\frac{X}{y}\Psi(h_1, h_2, h_3)$ whose van der Corput $B$-process dual $\sqrt{k X \Psi(h)}$ disperses cleanly across two-dimensional $(k, h_{\mathrm{trans}})$-plaquettes?
 \end{enumerate}
 
-In this paper we resolve both questions completely through seven unconditional algebraic and analytic theorems, formalized in \texttt{Lean~4 v4.15.0} across $64$ machine-checked ZFC theorem declarations.
+In this paper we resolve both questions completely through seven unconditional algebraic and analytic theorems, formalized in \texttt{Lean~4 v4.15.0} across $64$ machine-checked ZFC theorem declarations. Throughout our quantitative exponent benchmarks, we evaluate two compact bilinear dispersion frontier polytopes in logarithmic scale coordinates ($\log_X$): the three-factor Type-II box $\calF_{\mathrm{Row3}} := \{(\sigma, u, \eta_3) : \sigma \in [0.5103, 0.5110],\ u \in [0.0840, 0.0845],\ \eta_3 \in [0.5725, 0.64125]\}$ (referred to as $69\mathrm{D}$ Row~3, with symmetric five-equal-share benchmark $(.20)^5$ at $\eta_3 = 3 \times 0.20 = 0.6000$) and the shared-modulus box $\calF_{\mathrm{shr}} := \{(\sigma', x_r, h_{\mathrm{exp}}) : \sigma' \in [0.570182, 0.570288],\ x_r \in [0.120002, 0.120004],\ h_{\mathrm{exp}} \in [0.352478, 0.364314]\}$ (referred to as \texttt{shared-r}, parametrizing total modulus $\sigma'$, shared prime share $x_r$, and active dual-twist scale $h_{\mathrm{exp}}$).
 
 \subsection{Adelic skew-toric monodromy and Loomis--Whitney polygon contraction}
 
@@ -113,7 +109,7 @@ and over $\RR$ for $q_1, q_2, m_1, m_2 \neq 0$, $\frac{q_2 u_1}{q_1} - \frac{q_1
 \begin{equation}\label{eq:skew-fiber-equiv}
 z_1 - z_1^{-1} = z_2 - z_2^{-1} \;\Longleftrightarrow\; (z_1 - z_2)(z_1 z_2 + 1) = 0 \;\Longleftrightarrow\; (z_1 = z_2 \;\lor\; z_1 = -z_2^{-1}),
 \end{equation}
-with discriminant identity $(z_1 - z_1^{-1})^2 + 4 = (z_1 + z_1^{-1})^2$ ($\ge 4 > 0$ on $\RR$). Over $\ZZ$, $t u + k p = 1$ and $t' u' + k' p = 1$ imply $t t'((t - u) - (t' - u')) - (t - t')(t t' + 1) = p(k t' - k' t)$, forcing $p \mid (t t' + 1)$ on distinct coprime fibers and $p \mid (t + u) \iff p \mid (t^2 + 1)$; furthermore, $4 \nmid (t^2 + 1)$ for all $t \in \ZZ$, and for $p \in \{3, 7, 11\}$ ($p \equiv 3 \pmod 4$) neither $t^2 + 1$ nor $u^2 + 4$ is ever divisible by $p$.
+with discriminant identity $(z_1 - z_1^{-1})^2 + 4 = (z_1 + z_1^{-1})^2$ ($\ge 4 > 0$ on $\RR$). Over $\ZZ$, $t u + k p = 1$ and $t' u' + k' p = 1$ imply $t t'((t - u) - (t' - u')) - (t - t')(t t' + 1) = p(k t' - k' t)$, forcing $p \mid (t t' + 1)$ on distinct coprime fibers and $p \mid (t + u) \iff p \mid (t^2 + 1)$; furthermore, $4 \nmid (t^2 + 1)$ for all $t \in \ZZ$, and for \emph{every} prime $p \equiv 3 \pmod 4$ (including $p \in \{3, 7, 11\}$) neither $t^2 + 1$ nor $u^2 + 4$ is ever divisible by $p$.
 \item \emph{(Universal skew-Bessel real-valuedness, odd-character vanishing, and $O(p^{-1/2})$ monodromy decay.)} Under $\iota(x) = -x^{-1}$, $\tau_p(\iota(x)) = \tau_p(x)$ while pairing $x \leftrightarrow x^{-1}$ cancels imaginary parts identically, so $\calJ_p(a; \chi) \in \RR$ and $\calJ_p(a; \bar{\chi}) = \chi(-1)\calJ_p(a; \chi)$. For any finite set $S$, involution $\iota : S \to S$, $\iota$-invariant $E : S \to \RR$, and $\iota$-antisymmetric $\tilde{\chi} : S \to \RR$, one has $\sum_{x \in S} \tilde{\chi}(x) E(x) = 0$; hence every odd Dirichlet character ($\chi(-1) = -1$) satisfies $\calJ_p(a; \chi) + \calJ_p(a; \bar{\chi}) = 0$ (giving $\calJ_p(a; (\frac{\cdot}{p})) = 0$ identically for $p \equiv 3 \pmod 4$) and annihilates odd-polygon monodromy sums $\sum_{\chi(-1)=-1} \prod_{j=1}^{2r+1} \calJ_p(a_j; \chi) = 0$. Moreover, for bounded $|J_{1,i}| \le M_\infty$ and $\sum_{i < N} J_{2,i}^2, \sum_{i < N} J_{3,i}^2 \le P_2$, one has $(\sum_{i < N} J_{1,i} J_{2,i} J_{3,i})^2 \le M_\infty^2 P_2^2$ (with $4p < (p - 1)^2$ for $p \ge 7$ and Row~3 $m$-gon over-completeness $m(2\sigma - 1) + (1 - \eta_3) \ge \frac{42055}{100000} > 0$).
 \end{enumerate}
 \end{theorem}
@@ -260,13 +256,7 @@ since multiplying the $k$-th identity on the right by $q_{k+1} w_k$ shifts $q_k(
 \[
 z_1 z_2\big((z_1 - z_1^{-1}) - (z_2 - z_2^{-1})\big) \;=\; z_1^2 z_2 - z_2 - z_1 z_2^2 + z_1 \;=\; (z_1 - z_2)(z_1 z_2 + 1).
 \]
-Because $z_1 z_2 \neq 0$ and $F$ is an integral domain, equality $z_1 - z_1^{-1} = z_2 - z_2^{-1}$ holds if and only if $z_1 = z_2$ or $z_1 z_2 + 1 = 0 \iff z_1 = -z_2^{-1}$, proving \eqref{eq:skew-fiber-equiv}, while $(z_1 - z_1^{-1})^2 + 4 = z_1^2 - 2 + z_1^{-2} + 4 = (z_1 + z_1^{-1})^2$ ($\ge 4 > 0$ on $\RR$). Over $\ZZ$, substituting $t u = 1 - k p$ and $t' u' = 1 - k' p$ into $t t'((t - u) - (t' - u')) - (t - t')(t t' + 1) = -t'(t u) + t(t' u') - t + t'$ yields $p(k t' - k' t)$. If $p \mid ((t - u) - (t' - u'))$ and $a(t - t') + b p = 1$, then $p \mid (t - t')(t t' + 1)$ implies $p \mid (a(t - t') + b p)(t t' + 1) = t t' + 1$. From $t^2 + 1 = t(t + u) + p k$ and $t + u = u(t^2 + 1) + k p t$, one has $p \mid (t + u) \iff p \mid (t^2 + 1)$. Exhausting residues $r = t \bmod m$ shows $r^2 + 1 \not\equiv 0 \pmod m$ for $m \in \{4, 3, 7, 11\}$; moreover, if $p \in \{3, 7, 11\}$ divided $u^2 + 4$, then
-\[
-(2 u)^2 + 1 \;=\; 4(u^2 + 4) - 15, \qquad
-(4 u)^2 + 1 \;=\; 16(u^2 + 4) - 63, \qquad
-(6 u)^2 + 1 \;=\; 36(u^2 + 4) - 143
-\]
-would be divisible by $3, 7, 11$ respectively, contradicting $p \nmid (x^2 + 1)$.
+Because $z_1 z_2 \neq 0$ and $F$ is an integral domain, equality $z_1 - z_1^{-1} = z_2 - z_2^{-1}$ holds if and only if $z_1 = z_2$ or $z_1 z_2 + 1 = 0 \iff z_1 = -z_2^{-1}$, proving \eqref{eq:skew-fiber-equiv}, while $(z_1 - z_1^{-1})^2 + 4 = z_1^2 - 2 + z_1^{-2} + 4 = (z_1 + z_1^{-1})^2$ ($\ge 4 > 0$ on $\RR$). Over $\ZZ$, substituting $t u = 1 - k p$ and $t' u' = 1 - k' p$ into $t t'((t - u) - (t' - u')) - (t - t')(t t' + 1) = -t'(t u) + t(t' u') - t + t'$ yields $p(k t' - k' t)$. If $p \mid ((t - u) - (t' - u'))$ and $a(t - t') + b p = 1$, then $p \mid (t - t')(t t' + 1)$ implies $p \mid (a(t - t') + b p)(t t' + 1) = t t' + 1$. From $t^2 + 1 = t(t + u) + p k$ and $t + u = u(t^2 + 1) + k p t$, one has $p \mid (t + u) \iff p \mid (t^2 + 1)$. Exhausting residues $r = t \bmod 4$ shows $r^2 + 1 \not\equiv 0 \pmod 4$. For any prime $p \equiv 3 \pmod 4$, write $p - 1 = 2(2k + 1)$ ($k = \lfloor p/4\rfloor$); if $p \mid (t^2 + 1)$, then $t \not\equiv 0 \pmod p$ and Fermat's Little Theorem gives $1 \equiv t^{p-1} = (t^2)^{2k+1} \equiv (-1)^{2k+1} = -1 \pmod p$, impossible since $p \ge 3$; similarly, if $p \mid (u^2 + 4)$, setting $y \equiv u \cdot 2^{-1} \pmod p$ gives $y^2 \equiv -1 \pmod p$ and the same contradiction $1 \equiv y^{p-1} \equiv -1 \pmod p$.
 
 (4) Pairing $x$ with $x^{-1}$ sends $\chi(x) = c_t + i s_t$ and $e(a(x - x^{-1})/p) = \cos\theta + i\sin\theta$ to $c_t - i s_t$ and $\cos\theta - i\sin\theta$, whose imaginary parts $(c_t\sin\theta + s_t\cos\theta) + (c_t(-\sin\theta) - s_t\cos\theta) = 0$ cancel identically, proving $\calJ_p(a; \chi) \in \RR$. Under the minus-inverse involution $\iota(x) = -x^{-1}$, $(-x^{-1}) - (-x) = x - x^{-1}$ is invariant, giving $\calJ_p(a; \chi) = \chi(-1)\calJ_p(a; \bar{\chi})$. On any finite set $S$ with involution $\iota : S \to S$, if $E(\iota(x)) = E(x)$ and $\tilde{\chi}(\iota(x)) = -\tilde{\chi}(x)$, reindexing by $\iota$ gives
 \[
